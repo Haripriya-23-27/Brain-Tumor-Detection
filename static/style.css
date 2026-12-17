@@ -1,0 +1,626 @@
+/* ==========================================
+   GOOGLE FONT
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ==========================================
+   BODY
+========================================== */
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#eef6fb;
+
+    color:#222;
+
+    overflow-x:hidden;
+
+}
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:white;
+
+    padding:25px 8%;
+
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+}
+
+.logo{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#0b4f6c;
+
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:60px;
+
+    padding:70px 8%;
+
+    min-height:100vh;
+
+}
+
+.hero-left{
+
+    width:55%;
+
+}
+
+.hero-left h1{
+
+    font-size:60px;
+
+    color:#0b4f6c;
+
+    line-height:1.2;
+
+    margin-bottom:30px;
+
+}
+
+.hero-left p{
+
+    font-size:20px;
+
+    color:#555;
+
+    line-height:1.8;
+
+    margin-bottom:40px;
+
+}
+.hero-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.primary-btn{
+
+    background:#0b4f6c;
+
+    color:white;
+
+    border:none;
+
+    padding:16px 34px;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.secondary-btn{
+
+    background:white;
+
+    border:2px solid #0b4f6c;
+
+    color:#0b4f6c;
+
+    padding:16px 34px;
+
+    border-radius:10px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+.hero-right{
+
+    width:40%;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.brain-card{
+
+    width:380px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+
+}
+
+.brain-image{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:25px;
+
+}
+
+.brain-image img{
+
+    width:220px;
+
+    animation:float 4s ease-in-out infinite;
+
+    transition:.4s;
+
+}
+
+.brain-image img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.brain-icon{
+
+    font-size:90px;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.brain-card h2{
+
+    text-align:center;
+
+    color:#0b4f6c;
+
+}
+
+.brain-card p{
+
+    text-align:center;
+
+    margin:15px 0;
+
+}
+
+.feature{
+
+    margin-top:18px;
+
+    font-size:17px;
+
+}
+.overview{
+
+    padding:80px;
+
+    text-align:center;
+
+}
+
+.overview h2{
+
+    font-size:42px;
+
+    color:#0b4f6c;
+
+    margin-bottom:50px;
+
+}
+
+.cards{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:35px;
+
+    flex-wrap:wrap;
+
+}
+
+.card{
+
+    width:320px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.card h3{
+
+    margin:20px 0;
+
+    color:#0b4f6c;
+
+}
+.disclaimer{
+
+    margin:50px 80px;
+
+    background:#fff7e8;
+
+    border-left:8px solid orange;
+
+    padding:40px;
+
+    border-radius:15px;
+
+}
+
+.disclaimer h2{
+
+    color:#d97706;
+
+    margin-bottom:20px;
+
+}
+
+.disclaimer p{
+
+    line-height:1.8;
+
+}
+footer{
+
+    margin-top:80px;
+
+    background:#0b4f6c;
+
+    color:white;
+
+    text-align:center;
+
+    padding:18px 25px;
+
+}
+
+footer p{
+
+    margin:6px 0;
+
+}
+
+.footer-text{
+
+    font-size:14px;
+
+    color:#d8e8f0;
+
+}
+.hero-subtitle{
+
+    font-size:28px;
+
+    color:#4b6b7c;
+
+    margin-bottom:25px;
+
+    font-weight:500;
+
+}
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+/* ===========================
+   Upload Box
+=========================== */
+
+.upload-box{
+
+    margin-top:40px;
+
+}
+
+.upload-label{
+
+    display:block;
+
+    width:100%;
+
+    max-width:450px;
+
+    padding:35px;
+
+    border:2px dashed #0b4f6c;
+
+    border-radius:15px;
+
+    background:white;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    margin-bottom:25px;
+
+}
+
+.upload-label:hover{
+
+    background:#f5fbff;
+
+}
+
+.upload-label i{
+
+    font-size:45px;
+
+    color:#0b4f6c;
+
+    margin-bottom:15px;
+
+}
+
+.upload-label h3{
+
+    color:#0b4f6c;
+
+    margin-bottom:10px;
+
+}
+
+.upload-label p{
+
+    color:#666;
+
+}
+
+input[type="file"]{
+
+    display:none;
+
+}
+
+/* ===========================
+   Prediction Result
+=========================== */
+
+.result-section{
+
+    width:90%;
+    max-width:1000px;
+
+    margin:60px auto;
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    text-align:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+.result-section table{
+
+    margin:25px auto;
+
+    border-collapse:collapse;
+
+    width:70%;
+
+}
+
+.result-section th,
+.result-section td{
+
+    padding:12px;
+
+    text-align:center;
+
+}
+
+.result-section h2,
+.result-section h3,
+.result-section p{
+
+    text-align:center;
+
+}
+.result-section h2{
+
+    text-align:center;
+
+    color:#0b4f6c;
+
+    margin-bottom:30px;
+
+}
+
+.result-image{
+
+    display:block;
+
+    width:280px;
+
+    margin:0 auto 30px;
+
+    border-radius:15px;
+
+    border:4px solid #0b4f6c;
+
+}
+
+.result-section h3{
+
+    text-align:center;
+
+    color:#0b4f6c;
+
+    margin:15px 0;
+
+}
+
+.result-section p{
+
+    text-align:center;
+
+    color:#555;
+
+    line-height:1.8;
+
+    margin:20px auto;
+
+    max-width:800px;
+
+}
+/* ===========================
+   Probability Bars
+=========================== */
+
+.probability-container{
+
+    margin-top:30px;
+
+}
+
+.probability-item{
+
+    margin-bottom:20px;
+
+}
+
+.probability-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-weight:600;
+
+    color:#0b4f6c;
+
+    margin-bottom:8px;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:14px;
+
+    background:#e5eef5;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    height:100%;
+
+    background:linear-gradient(90deg,#0b4f6c,#3da5d9);
+
+    border-radius:10px;
+
+    animation:growBar 1.5s ease;
+
+}
+
+@keyframes growBar{
+
+    from{
+        width:0;
+    }
+
+}

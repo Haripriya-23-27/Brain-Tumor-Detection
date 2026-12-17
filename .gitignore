@@ -1,0 +1,26 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Dataset - not required for online predictions
+dataset/
+
+# Uploaded MRI images
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Old model
+brain_tumor_model_v4.keras
+
+# Environment files
+.env
+
+# Jupyter files
+.ipynb_checkpoints/
+
+.sf/
