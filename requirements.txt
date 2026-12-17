@@ -1,6 +1,5 @@
 Flask
-tensorflow
+tensorflow==2.21.0
 numpy
 Pillow
-scikit-learn
-matplotlib
+gunicorn
