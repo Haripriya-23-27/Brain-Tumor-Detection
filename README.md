@@ -1,4 +1,3 @@
-@'
 # Brain Tumor Detection System – NeuroVision AI
 
 ## Project Overview
@@ -115,6 +114,19 @@ These evaluation results refer to the original v6 Keras model, not a separate fu
 8. Process the uploaded image and run model inference.
 9. Display the predicted category and confidence.
 10. Deploy the application on Render.
+
+## Live Deployment
+
+The application is deployed using Render.
+
+**Live Website:** https://brain-tumor-detection-eb8w.onrender.com
+
+**GitHub Repository:** https://github.com/Haripriya-23-27/Brain-Tumor-Detection
+
+Note: The free Render instance may take some time to respond after a period of inactivity.
+
+---
+
 
 ## Project Structure
 
