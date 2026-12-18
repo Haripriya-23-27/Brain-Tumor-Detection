@@ -4,31 +4,36 @@ import os
 import uuid
 import numpy as np
 
+from PIL import Image
 from werkzeug.utils import secure_filename
-from tensorflow.keras.models import load_model
-from tensorflow.keras.preprocessing import image
-from tensorflow.keras.applications.efficientnet import preprocess_input
+from ai_edge_litert.interpreter import Interpreter
 
 app = Flask(__name__)
 
-# Project directory
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Upload folder
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
-# Load trained EfficientNetB0 model
-MODEL_PATH = os.path.join(BASE_DIR, "brain_tumor_model_v6.keras")
-model = load_model(MODEL_PATH)
+# Load TensorFlow Lite model
+MODEL_PATH = os.path.join(
+    BASE_DIR, "brain_tumor_model_v6.tflite"
+)
 
-# Class names (must match training folder order)
+interpreter = Interpreter(
+    model_path=MODEL_PATH,
+    num_threads=1
+)
+interpreter.allocate_tensors()
+
+input_details = interpreter.get_input_details()[0]
+output_details = interpreter.get_output_details()[0]
+
 class_names = ["glioma", "meningioma", "notumor", "pituitary"]
 
-# Allowed image extensions
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
 
 
@@ -41,20 +46,37 @@ def allowed_file(filename):
 
 def predict_image(img_path):
 
-    # Load image
-    img = image.load_img(img_path, target_size=(224, 224))
+    img = Image.open(img_path).convert("RGB")
+    img = img.resize((224, 224), resample=Image.Resampling.NEAREST)
 
-    # Convert image into array
-    img_array = image.img_to_array(img)
-
-    # EfficientNet preprocessing
-    img_array = preprocess_input(img_array)
-
-    # Add batch dimension
+    img_array = np.asarray(img, dtype=np.float32)
     img_array = np.expand_dims(img_array, axis=0)
 
-    # Model prediction
-    prediction = model.predict(img_array, verbose=0)
+    # EfficientNet preprocessing
+    # Preserve the preprocessing used during model testing.
+
+    input_data = img_array.astype(input_details["dtype"])
+
+    if input_details["dtype"] in (np.int8, np.uint8):
+        scale, zero_point = input_details["quantization"]
+        input_data = np.round(
+            img_array / scale + zero_point
+        ).astype(input_details["dtype"])
+
+    interpreter.set_tensor(
+        input_details["index"], input_data
+    )
+    interpreter.invoke()
+
+    prediction = interpreter.get_tensor(
+        output_details["index"]
+    )[0]
+
+    if output_details["dtype"] in (np.int8, np.uint8):
+        scale, zero_point = output_details["quantization"]
+        prediction = (
+            prediction.astype(np.float32) - zero_point
+        ) * scale
 
     predicted_index = int(np.argmax(prediction))
 
@@ -83,13 +105,13 @@ def predict_image(img_path):
 
     description = descriptions[predicted_class]
 
-    confidence = float(prediction[0][predicted_index]) * 100
+    confidence = float(prediction[predicted_index]) * 100
 
     probabilities = {}
 
     for i, class_name in enumerate(class_names):
         probabilities[class_name] = round(
-            float(prediction[0][i]) * 100, 2
+            float(prediction[i]) * 100, 2
         )
 
     return predicted_class, confidence, probabilities, description
@@ -121,12 +143,13 @@ def predict():
     if not allowed_file(file.filename):
         return "Please upload a JPG, JPEG or PNG image.", 400
 
-    # Create a safe, unique filename
     original_filename = secure_filename(file.filename)
     extension = original_filename.rsplit(".", 1)[1].lower()
     filename = f"{uuid.uuid4().hex}.{extension}"
 
-    filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
+    filepath = os.path.join(
+        app.config["UPLOAD_FOLDER"], filename
+    )
 
     file.save(filepath)
 
@@ -146,7 +169,7 @@ def predict():
             image_path=image_path
         )
 
-    except Exception as e:
+    except Exception:
         app.logger.exception("Prediction failed")
         return "Unable to process the uploaded image.", 500
 
