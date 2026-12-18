@@ -1,65 +1,135 @@
-# 🧠 Brain Tumor Detection [End-to-End]
+@'
+# Brain Tumor Detection System – NeuroVision AI
 
 ## Project Overview
 
-Brain Tumor Detection is an AI-powered web application developed using Deep Learning and Flask. The system analyzes Brain MRI images and predicts the type of brain tumor using a trained Convolutional Neural Network with Transfer Learning.
+NeuroVision AI is an AI-powered web application that analyzes brain MRI images and predicts one of four categories using a deep learning model.
 
-The application allows users to upload an MRI scan through a user-friendly web interface and instantly receive:
-- Predicted tumor type
-- Prediction confidence
-- Class probabilities
-- Brief medical description of the prediction
+The application allows users to upload an MRI image and view:
+- Predicted category
+- Prediction confidence score
+- Probability distribution across four classes
+- Description of the predicted category
 
-**Note:** This project is developed for educational and research purposes only and should not be considered a replacement for professional medical diagnosis.
+This project was developed for educational purposes.
 
----
+## Features
 
-# Features
+- Upload brain MRI images in JPG, JPEG, and PNG formats
+- AI-based image classification
+- Prediction confidence display
+- Class probability distribution
+- Responsive Flask web interface
+- TensorFlow Lite inference for lightweight deployment
+- Cloud deployment using Render
 
-- Upload Brain MRI images
-- AI-based tumor prediction
-- Confidence score display
-- Probability distribution for all classes
-- Medical information for each prediction
-- Modern and responsive Flask web interface
+## Tumor Classes
 
----
+The model classifies MRI images into four categories:
 
-# Tumor Classes
+1. Glioma
+2. Meningioma
+3. No Tumor
+4. Pituitary
 
-The model predicts one of the following four classes:
+## Technologies Used
 
-- Glioma Tumor
-- Meningioma Tumor
-- Pituitary Tumor
-- No Tumor Detected
-
----
-
-# Technologies Used
-
-- Python
-- TensorFlow / Keras
-- EfficientNetB0 (Transfer Learning)
+- Python 3.11
+- TensorFlow and Keras
+- EfficientNetB0
+- TensorFlow Lite / LiteRT
 - Flask
+- NumPy
+- Pillow
 - HTML5
 - CSS3
-- NumPy
-- OpenCV / Pillow
+- Gunicorn
+- Git and GitHub
+- Render
 
----
+## Model Information
 
-# Project Structure
+- Architecture: EfficientNetB0
+- Learning approach: Transfer Learning
+- Input image size: 224 × 224 pixels
+- Input channels: RGB (3)
+- Number of output classes: 4
+- Model used for deployment: brain_tumor_model_v6.tflite
 
-```
+The original trained Keras model was converted into TensorFlow Lite format to reduce model size and memory requirements during deployment.
+
+## Dataset
+
+The test dataset contains 1,600 brain MRI images distributed equally across four categories.
+
+| Category | Test Images |
+|---|---:|
+| Glioma | 400 |
+| Meningioma | 400 |
+| No Tumor | 400 |
+| Pituitary | 400 |
+| **Total** | **1,600** |
+
+## Model Evaluation
+
+The original v6 Keras model was evaluated using all 1,600 test images.
+
+| Metric | Result |
+|---|---:|
+| Test Accuracy | 86.62% |
+| Test Loss | 0.4849 |
+
+### Classification Report
+
+| Class | Precision | Recall | F1-Score |
+|---|---:|---:|---:|
+| Glioma | 0.93 | 0.70 | 0.80 |
+| Meningioma | 0.81 | 0.78 | 0.80 |
+| No Tumor | 0.87 | 0.99 | 0.92 |
+| Pituitary | 0.87 | 0.99 | 0.93 |
+
+### Confusion Matrix
+
+Class order: Glioma, Meningioma, No Tumor, Pituitary.
+
+| Actual / Predicted | Glioma | Meningioma | No Tumor | Pituitary |
+|---|---:|---:|---:|---:|
+| Glioma | 282 | 68 | 40 | 10 |
+| Meningioma | 17 | 313 | 21 | 49 |
+| No Tumor | 2 | 2 | 396 | 0 |
+| Pituitary | 1 | 4 | 0 | 395 |
+
+Note: Glioma has a lower recall of 70%, which indicates that some glioma images were classified into other categories. This is an important limitation of the current model.
+
+These evaluation results refer to the original v6 Keras model, not a separate full-dataset evaluation of the deployed TensorFlow Lite model.
+
+## Project Workflow
+
+1. Collect and organize brain MRI images.
+2. Preprocess images to 224 × 224 RGB format.
+3. Train the EfficientNetB0 transfer learning model.
+4. Evaluate the trained model.
+5. Convert the trained model into TensorFlow Lite format.
+6. Build the Flask web application.
+7. Accept MRI image uploads.
+8. Process the uploaded image and run model inference.
+9. Display the predicted category and confidence.
+10. Deploy the application on Render.
+
+## Project Structure
+
+```text
 Brain_Tumor_Project/
 │
 ├── app.py
 ├── train.py
-├── predict.py
 ├── evaluate.py
 ├── requirements.txt
+├── Procfile
 ├── README.md
+├── .python-version
+│
+├── brain_tumor_model_v6.tflite
 │
 ├── templates/
 │   └── index.html
@@ -69,154 +139,7 @@ Brain_Tumor_Project/
 │   ├── images/
 │   └── uploads/
 │
-├── dataset/
-│   ├── Training/
-│   └── Testing/
-│
-├── brain_tumor_model_v4.keras
+├── screenshots/
 │
 ├── accuracy_graph.png
 └── loss_graph.png
-```
-
----
-
-# Dataset
-
-The dataset consists of Brain MRI images categorized into four classes:
-
-- Glioma
-- Meningioma
-- Pituitary
-- No Tumor
-
-Images were divided into Training and Testing folders.
-
----
-
-# Model
-
-Transfer Learning Model:
-- EfficientNetB0
-
-Input Image Size:
-- 224 × 224
-
-Output Classes:
-- 4
-
-Optimizer:
-- Adam
-
-Loss Function:
-- Categorical Crossentropy
-
----
-
-# How to Run
-
-### Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Run the application
-
-```bash
-python app.py
-```
-
-Open your browser and visit:
-
-```
-http://127.0.0.1:5000
-```
-
----
-
-# Workflow
-
-1. Upload Brain MRI image
-2. Image preprocessing
-3. AI model prediction
-4. Display prediction
-5. Show confidence score
-6. Show probability distribution
-7. Display medical description
-
----
-
-# Results
-
-The system successfully predicts:
-
-- Glioma Tumor
-- Meningioma Tumor
-- Pituitary Tumor
-- No Tumor
-
-along with prediction confidence and class probabilities.
-
----
-
-# Future Improvements
-
-- Deploy on Cloud
-- Improve model accuracy with larger datasets
-- Support DICOM images
-- Add Grad-CAM visualization
-- User authentication
-- Patient report generation
-
----
-
-# Disclaimer
-
-This application is developed for educational and research purposes only.
-
-Predictions generated by this application should not be considered a final medical diagnosis. Always consult a qualified medical professional.
-
----
-
-# Author
-
-**Hari Priya**
-
-Brain Tumor Detection [End-to-End]
-
-AI & Deep Learning Internship Project
-
----
-
-# Website Screenshots
-
-## 🏠 Home Page
-
-Shows the main landing page of NeuroVision AI with the upload interface and project overview.
-
-![Home Page](screenshots/home_page.png)
-
----
-
-## 📤 MRI Upload Interface
-
-Users can upload a brain MRI image for AI-based analysis.
-
-![Upload Page](screenshots/upload_page.png)
-
----
-
-## 🧠 Prediction Result - Example 1
-
-The AI predicts the tumor type along with confidence score and medical description.
-
-![Prediction Result 1](screenshots/prediction_result1.png)
-
----
-
-## 🧠 Prediction Result - Example 2
-
-Another prediction example demonstrating the system's capability on a different MRI scan.
-
-![Prediction Result 2](screenshots/prediction_result2.png)
